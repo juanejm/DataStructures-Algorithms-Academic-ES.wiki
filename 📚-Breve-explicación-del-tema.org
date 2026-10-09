@@ -1,0 +1,69 @@
+📊 1. Complejidad Temporal y Estructuras de Datos
+
+Primero, tenemos la Complejidad Temporal (Big O). Es básicamente el «tiempo de espera» del algoritmo según crezca la cantidad de datos (n).
+Si es O(1), es instantáneo, como abrir una puerta que ya está abierta.
+Si es O(log⁡n ), es muy rápido porque vas descartando mitades a cada paso (como buscar en un diccionario).
+Si es O(n), tienes que revisar uno por uno hasta dar con el dato.
+Y si es O(n^2 ), es lento; imagina tener que comparar cada elemento con todos los demás, como ordenar cartas barajadas manualmente.
+
+Luego, las estructuras Lineales. Son listas donde todo va en secuencia:
+
+Las Listas Enlazadas: Son como una cadena de tesoros escondidos; cada nodo tiene su valor y una pista (next) hacia el siguiente. Puedes ir hacia adelante o, si es doble, también hacia atrás.
+
+La Pila (Stack): Piensa en una pila de platos sucios. El último que lavas es el primero que usas (LIFO). Solo metes y quitas por arriba.
+
+La Cola (Queue): Como hacer fila para entrar al cine. El primero en llegar es el primero en entrar (FIFO).
+
+Por último, las estructuras No Lineales, que son más complejas, pero mucho más potentes:
+Los Árboles (BST y N-arios): Organizan la información jerárquicamente. Un BST divide los datos en «menores a la izquierda» y «mayores a la derecha», lo que hace que buscar sea rapidísimo si está balanceado. Los árboles N-arios permiten que un nodo tenga muchos hijos, ideal para carpetas de tu PC o menús de apps.
+
+Los Grafos: Son redes. Imagina las ciudades conectadas por carreteras. Sirven para representar relaciones complejas donde los datos no están necesariamente en línea recta ni en árbol.
+
+📝 Pseudocódigo Básico de Estudio
+Inserción en BST
+Función Insertar(nodo, valor):
+    Si nodo es Nulo:
+        Retornar Nuevo Nodo(valor)
+    Si valor < nodo.valor:
+        nodo.izquierda = Insertar(nodo.izquierda, valor)
+    Sino si valor > nodo.valor:
+        nodo.derecha = Insertar(nodo.derecha, valor)
+    Retornar nodo
+
+🛠️ 2. Explicación de los Trabajos y Decisiones Técnicas:
+
+🔗 Challenge 03 — Listas Enlazadas (Singly & Doubly Linked Lists)
+Objetivos: Gestionar secuencias de datos dinámicas sin uso de arrays nativos.
+Funcionamiento: Implementación de reproducción de canciones (Lista Simple) e historial navegable de páginas (Lista Doble).
+Decisiones Técnicas: Punteros explícitos head, tail y referencias prev/next para navegación bidireccional.
+Dificultades: Control de referencias nulas al eliminar el primer o último nodo.
+
+📚 Challenge 04 — Pila de Libros (Stack)
+Objetivos: Implementar comportamiento LIFO para apilar registros de libros.
+Funcionamiento: Inserción y extracción por la cima de la pila (top).
+Decisiones Técnicas: Modelado del nodo libro conteniendo campos name, isbn, author y editorial.
+Dificultades: Renderizado reactivo en el estado de React al alterar la estructura subyacente.
+
+🏧 Challenge 05 — Cola de Cajero Automático (ATM Queue)
+Objetivos: Simulación de una fila de atención al cliente aplicando el principio FIFO.
+Funcionamiento: Gestión de clientes con fecha/hora aleatoria de llegada y retiros en pesos colombianos (COP).
+Decisiones Técnicas: Estilo Fintech Neo-Brutalist con ordenamiento basado en marcas de tiempo reales.
+Dificultades: Formateo localizado de moneda y actualización sincrónica del frente de la fila.
+
+🌳 Challenge 08 — Visualizador de Árbol BST
+Objetivos: Representar gráficamente un árbol de búsqueda binaria y sus recorridos.
+Funcionamiento: Renderizado dinámico e impresión de recorridos por consola e interfaz.
+Decisiones Técnicas: Uso de react-d3-tree, adaptando la estructura recursiva del árbol al esquema esperado por la librería.
+Dificultades: Conversión recursiva del árbol BST a la estructura en árbol de la librería visual.
+
+🗂️ Challenge 09 — Sistema de Menús en Árbol N-ario
+Objetivos: Estructurar menús y submenús dinámicos con profundidad arbitraria.
+Funcionamiento: Sidebar multinivel con formulario para la creación de submenús dinámicos.
+Decisiones Técnicas: Componente recursivo en React que se renderiza automáticamente según la profundidad de cada nodo hijo.
+Dificultades: Mantenimiento de estados expandido/colapsado de manera independiente en cada nivel.
+
+🗺️ Challenge 10 — Grafo de Redes Cartográficas
+Objetivos: Representar conexiones no dirigidas entre entidades distintas (personas y ciudades).
+Funcionamiento: Mapa interactivo con soporte para filtrado de residentes por ciudad, traslación (pan), acercamiento (zoom) y reubicación de nodos.
+Decisiones Técnicas: Creación de un visualizador SVG nativo interactivo para garantizar compatibilidad con React 19 sin depender de librerías obsoletas.
+Dificultades: Ajuste del lienzo mediante transformaciones de matriz SVG y cálculo vectorial para mover nodos individualmente.
